@@ -546,6 +546,19 @@ test("signup claims history, limits suggestions to published players, and insert
   );
 });
 
+test("signup needs a last name and writes nothing without one", () => {
+  const h = harness();
+  const roster = JSON.stringify(h.tabs.Roster.grid);
+  const reply = h.post({
+    r: "players",
+    computingId: "new6",
+    fullName: " Nova ",
+  });
+  assert.equal(reply.status, 400);
+  assert.match(reply.message, /first and last name/);
+  assert.equal(JSON.stringify(h.tabs.Roster.grid), roster);
+});
+
 test("closed meetings, stale meetings and invalid totals write nothing", () => {
   const h = harness();
   const snapshot = JSON.stringify(h.tabs.Points.grid);
