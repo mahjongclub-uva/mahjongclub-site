@@ -21,6 +21,14 @@ function text(value, label, maximum) {
   return value.trim().replace(/\s+/g, " ");
 }
 
+// A last name too: a first name alone never matches anyone in closeNames, so
+// a returning player would skip "Is this you?" and become a second player.
+function signupName(value) {
+  const name = text(value, "full name", 120);
+  if (!name.includes(" ")) fail(400, "Enter your first and last name.");
+  return name;
+}
+
 function deriveDisplay(name, taken) {
   const parts = name.split(/\s+/);
   if (parts.length === 1) return taken.includes(parts[0]) ? null : parts[0];

@@ -20,6 +20,7 @@ import {
   MEETING_PATHS,
   playerNext,
   savedPlayer,
+  tidyName,
 } from "@/lib/meeting";
 import { MEETING_SERVICE_URL } from "@/lib/site";
 import { tileNames } from "@/lib/format";
@@ -161,7 +162,10 @@ function CheckInForm({
 }) {
   const [computingId, setComputingId] = useState("");
   const [idError, setIdError] = useState("");
-  const [fullName, setFullName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const first = tidyName(firstName);
+  const last = tidyName(lastName);
   const [register, setRegister] = useState(false);
   const [suggestions, setSuggestions] = useState<Player[]>([]);
   const matchHeading = useRef<HTMLHeadingElement>(null);
@@ -199,7 +203,7 @@ function CheckInForm({
       const reply = await postMeeting(MEETING_SERVICE_URL, {
         r: register ? "players" : "checkins",
         computingId: id,
-        ...(register ? { fullName: fullName.trim(), ...choice } : {}),
+        ...(register ? { fullName: `${first} ${last}`, ...choice } : {}),
       });
       if (reply.status === 404 && !register) {
         setRegister(true);
@@ -221,7 +225,8 @@ function CheckInForm({
       await pause(700);
       setPlayer(reply.player, reply.meetingId);
       setComputingId("");
-      setFullName("");
+      setFirstName("");
+      setLastName("");
       setSuggestions([]);
       refresh();
     } catch (failure) {
@@ -349,19 +354,39 @@ function CheckInForm({
                 Edit<span className="sr-only"> computing ID</span>
               </button>
             </div>
-            <label htmlFor="full-name">Full name</label>
+            <label htmlFor="first-name">First name</label>
             <input
-              id="full-name"
+              id="first-name"
               autoFocus
-              value={fullName}
+              value={firstName}
               onChange={(event) => {
-                setFullName(event.target.value);
+                setFirstName(event.target.value);
                 setSuggestions([]);
               }}
-              autoComplete="name"
-              maxLength={120}
+              autoComplete="given-name"
+              maxLength={50}
               required
             />
+            <label htmlFor="last-name">Last name</label>
+            <input
+              id="last-name"
+              value={lastName}
+              onChange={(event) => {
+                setLastName(event.target.value);
+                setSuggestions([]);
+              }}
+              autoComplete="family-name"
+              maxLength={50}
+              required
+            />
+            {first && last && (
+              <p className="name-preview">
+                Shows as{" "}
+                <b>
+                  {first.split(" ")[0]} {last.split(" ").pop()![0]}.
+                </b>
+              </p>
+            )}
           </div>
         ) : (
           <div>

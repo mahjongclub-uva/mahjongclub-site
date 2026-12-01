@@ -372,6 +372,17 @@ export async function getResults(
 export function cleanComputingId(raw: string) {
   return raw.trim().replace(/@virginia\.edu$/i, "");
 }
+/** A name as typed, capitalized only when it came all lowercase, so
+ * "nova" becomes "Nova" while "LiAnne" and "MacArthur" stay as typed. */
+export function tidyName(raw: string) {
+  const name = raw.trim().replace(/\s+/g, " ");
+  return name === name.toLowerCase()
+    ? name.replace(
+        /(^|[ -])(\p{L})/gu,
+        (_, gap, letter) => gap + letter.toUpperCase(),
+      )
+    : name;
+}
 export function computingIdError(id: string): string | null {
   if (!id) return "Enter your computing ID.";
   if (id.includes("@")) return "Just the part before @virginia.edu";

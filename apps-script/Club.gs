@@ -494,7 +494,7 @@ function checkIn(request, meeting, listed) {
   if (known) return markAttendance(meeting, known, players);
   if (request.r === "checkins") return SIGN_UP;
   if (listed) players = rosterPlayers();
-  const name = text(request.fullName, "full name", 120);
+  const name = signupName(request.fullName);
   let player = players.find((item) => normalize(item.name) === normalize(name));
   if (player?.computingId) fail(409, "That name is taken. Ask an officer.");
   // Only published names are suggested: anyone in Points Tracking, since

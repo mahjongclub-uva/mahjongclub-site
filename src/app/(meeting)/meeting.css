@@ -2229,6 +2229,10 @@ main.meeting-page .round-saved {
   flex-shrink: 0;
   white-space: nowrap;
 }
+.name-preview {
+  margin: 18px 0 0;
+  font: var(--t-label);
+}
 .id-badge {
   display: inline-flex;
   gap: 4px;

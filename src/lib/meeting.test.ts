@@ -15,6 +15,7 @@ import {
   liveShortcut,
   provisionalMeeting,
   tableError,
+  tidyName,
 } from "./meeting.ts";
 import { draftSchema, pendingSchema } from "./meetingSchemas.ts";
 
@@ -199,6 +200,15 @@ test("computing IDs accept a pasted UVA email and explain anything else", () => 
   assert.match(computingIdError("abc2de@gmail.com")!, /before @virginia\.edu/);
   assert.match(computingIdError("2abc")!, /starts with letters/);
   assert.match(computingIdError("")!, /Enter/);
+});
+
+test("names typed all lowercase get capitals; anything else stays as typed", () => {
+  assert.equal(tidyName("  nova   spruce "), "Nova Spruce");
+  assert.equal(tidyName("rae-ann"), "Rae-Ann");
+  assert.equal(tidyName("fern"), "Fern");
+  assert.equal(tidyName("LiAnne"), "LiAnne");
+  assert.equal(tidyName("MacArthur"), "MacArthur");
+  assert.equal(tidyName("van Elm"), "van Elm");
 });
 
 test("the meeting shortcut names a table only for a seated, confirmed player", () => {
