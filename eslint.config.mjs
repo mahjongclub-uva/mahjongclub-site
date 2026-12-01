@@ -25,6 +25,7 @@ const eslintConfig = defineConfig([
           "normalize",
           "text",
           "deriveDisplay",
+          "signupName",
           "closeNames",
           "validateResult",
           "rosterLayout",
