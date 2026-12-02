@@ -5,12 +5,11 @@
  * Satori draws this, not a browser: flexbox only, no CSS variables, and it
  * cannot read woff2, so the fonts come as woff from @fontsource.
  */
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 import { GLYPHS } from "@/components/glyphs";
 import { getCurrentSemester } from "@/lib/data";
 import { NUMERALS, formatPoints } from "@/lib/format";
+import { fontFile, publicSans } from "@/lib/imageFonts";
 import { FULL_NAME } from "@/lib/site";
 import { storyBoard, type Move, type StoryEntry } from "@/lib/story";
 
@@ -261,9 +260,6 @@ function Row({ entry }: { entry: StoryEntry }) {
   );
 }
 
-const font = (file: string) =>
-  readFile(path.join(process.cwd(), "node_modules/@fontsource", file));
-
 export async function GET() {
   const story = storyBoard(getCurrentSemester());
   // A podium reads 2nd, 1st, 3rd.
@@ -483,30 +479,17 @@ export async function GET() {
       width: 1080,
       height: 1920,
       fonts: [
-        {
-          name: "Public Sans",
-          data: await font(
-            "public-sans/files/public-sans-latin-400-normal.woff",
-          ),
-          weight: 400,
-        },
-        {
-          name: "Public Sans",
-          data: await font(
-            "public-sans/files/public-sans-latin-700-normal.woff",
-          ),
-          weight: 700,
-        },
+        ...(await publicSans()),
         {
           name: DISPLAY,
-          data: await font(
+          data: await fontFile(
             "barlow-condensed/files/barlow-condensed-latin-600-normal.woff",
           ),
           weight: 600,
         },
         {
           name: DISPLAY,
-          data: await font(
+          data: await fontFile(
             "barlow-condensed/files/barlow-condensed-latin-700-normal.woff",
           ),
           weight: 700,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { REDUCED_MOTION } from "@/lib/useReducedMotion";
 
 /** Publishes scroll progress (0..1) for the background tiles to drift with. */
 export default function AmbientDrift() {
@@ -8,7 +9,7 @@ export default function AmbientDrift() {
     const element = document.querySelector<HTMLElement>(".ambient-tiles");
     if (!element) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia(REDUCED_MOTION);
     let frame = 0;
 
     const update = () => {

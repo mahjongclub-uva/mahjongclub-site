@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { REDUCED_MOTION } from "@/lib/useReducedMotion";
 
 /** A layer over the page. A native dialog, so focus moves in and comes back. */
 export default function Sheet({
@@ -73,8 +74,7 @@ export default function Sheet({
         closeRef.current();
         return;
       }
-      element.style.transition = matchMedia("(prefers-reduced-motion: reduce)")
-        .matches
+      element.style.transition = matchMedia(REDUCED_MOTION).matches
         ? ""
         : "translate 220ms cubic-bezier(0.32, 0.72, 0, 1)";
       element.style.translate = "";

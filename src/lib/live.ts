@@ -1,6 +1,6 @@
 import type { Results, ResultTable, Room } from "./meeting.ts";
 import type { Semester } from "./schema.ts";
-import { SEASON_START } from "./format.ts";
+import { SEASON_START, seasonScore } from "./format.ts";
 
 type LiveStanding = {
   id: string;
@@ -23,7 +23,7 @@ export function liveStandings(
         display: player.display,
         rank: player.rank,
         before: player.rank,
-        points: SEASON_START + player.total_net,
+        points: seasonScore(player.total_net),
         tables: player.tables_played,
       } as LiveStanding,
     ]),
@@ -40,7 +40,8 @@ export function liveStandings(
         withheld.add(seat.id);
         continue;
       }
-      // ponytail: unpublished historical nets are absent from the snapshot; wait for the official sync rather than inventing them.
+      // An unranked player's earlier nets aren't in the published file, so
+      // tonight's would land on a made-up total; the official sync adds them.
       if (semester.unranked.some((player) => player.id === seat.id)) continue;
       const row = rows.get(seat.id) ?? {
         id: seat.id,

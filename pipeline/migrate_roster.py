@@ -92,24 +92,9 @@ def likely_duplicates(names_to_ids: dict[str, str]) -> list[tuple[str, str]]:
 
 def sheets_client(write: bool):
     """Read-only unless writing, so a dry run never asks for write access."""
-    from google.auth.transport.requests import Request
-    from google.oauth2.credentials import Credentials
-    from google_auth_oauthlib.flow import InstalledAppFlow
     from googleapiclient.discovery import build
 
-    token, scope = (WRITE_TOKEN, WRITE_SCOPE) if write else (build_data.OAUTH_TOKEN, build_data.SHEETS_SCOPE)
-    credentials = None
-    if token.exists():
-        credentials = Credentials.from_authorized_user_file(token, scope)
-    if not credentials or not credentials.valid:
-        if credentials and credentials.expired and credentials.refresh_token:
-            credentials.refresh(Request())
-        else:
-            credentials = InstalledAppFlow.from_client_secrets_file(
-                build_data.OAUTH_CLIENT, scope
-            ).run_local_server(port=0)
-        token.write_text(credentials.to_json(), encoding="utf-8")
-        token.chmod(0o600)
+    credentials = build_data.oauth_credentials(WRITE_TOKEN, WRITE_SCOPE) if write else build_data.oauth_credentials()
     return build("sheets", "v4", credentials=credentials, cache_discovery=False).spreadsheets()
 
 

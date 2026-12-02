@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
 
-const QUERY = "(prefers-reduced-motion: reduce)";
+/** For one-off checks outside React: `matchMedia(REDUCED_MOTION).matches`. */
+export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 function subscribe(callback: () => void) {
-  const media = window.matchMedia(QUERY);
+  const media = window.matchMedia(REDUCED_MOTION);
   media.addEventListener("change", callback);
   return () => media.removeEventListener("change", callback);
 }
@@ -15,7 +16,7 @@ function subscribe(callback: () => void) {
 export function useReducedMotion() {
   return useSyncExternalStore(
     subscribe,
-    () => window.matchMedia(QUERY).matches,
+    () => window.matchMedia(REDUCED_MOTION).matches,
     () => null,
   );
 }

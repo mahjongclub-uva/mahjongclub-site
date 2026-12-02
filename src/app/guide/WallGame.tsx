@@ -11,6 +11,7 @@ import {
 import { SEATS, wallSeat } from "@/lib/guide-practice";
 import styles from "./wall.module.css";
 import games from "./games.module.css";
+import { REDUCED_MOTION } from "@/lib/useReducedMotion";
 import useKeepFocus from "./useKeepFocus";
 
 export default function WallGame() {
@@ -49,7 +50,7 @@ export default function WallGame() {
       rack.current?.closest("[data-input=keyboard]") ||
       !taken ||
       !from ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia(REDUCED_MOTION).matches
     )
       return;
     const tiles = rack.current?.querySelectorAll<HTMLElement>("i");
