@@ -1,6 +1,12 @@
 import contextlib
 import io
+import stat
+import sys
+import tempfile
+import types
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from pipeline import build_data
 from pipeline.migrate_roster import derive_display, likely_duplicates, plan_rows, respelled
@@ -44,6 +50,29 @@ class MigrateRosterTests(unittest.TestCase):
         self.assertEqual(build_data.roster_from_grid(grid)["Bo Kim"],
                          {"id": "p002", "display": "Bo Ki", "opt_out": False})
 
+
+    def test_write_token_is_saved_in_a_private_folder(self):
+        # Stand-ins for the Google sign-in libraries, which CI does not install.
+        signed_in = mock.Mock(to_json=lambda: "{}")
+        flow = mock.Mock(**{"from_client_secrets_file.return_value.run_local_server.return_value": signed_in})
+        fakes = {
+            "google": types.ModuleType("google"),
+            "google.auth": types.ModuleType("google.auth"),
+            "google.auth.transport": types.ModuleType("google.auth.transport"),
+            "google.auth.transport.requests": types.SimpleNamespace(Request=object),
+            "google.oauth2": types.ModuleType("google.oauth2"),
+            "google.oauth2.credentials": types.SimpleNamespace(Credentials=mock.Mock()),
+            "google_auth_oauthlib": types.ModuleType("google_auth_oauthlib"),
+            "google_auth_oauthlib.flow": types.SimpleNamespace(InstalledAppFlow=flow),
+        }
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(sys.modules, fakes):
+            token = Path(home, "new-folder", "google-token-write.json")
+            client = Path(home, "client.json")
+            client.write_text("{}")
+            with mock.patch.object(build_data, "OAUTH_CLIENT", client):
+                self.assertIs(build_data.oauth_credentials(token, ["scope"]), signed_in)
+            self.assertEqual(stat.S_IMODE(token.parent.stat().st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE(token.stat().st_mode), 0o600)
 
 if __name__ == "__main__":
     unittest.main()

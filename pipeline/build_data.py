@@ -68,14 +68,40 @@ DATA_DIR = REPO / "data"
 # Reading source data.
 # ---------------------------------------------------------------------------
 
+def oauth_credentials(token: Path = OAUTH_TOKEN, scope: list[str] = SHEETS_SCOPE):
+    """A signed-in user's credentials from a saved token, refreshed or asked
+    for in the browser when needed. Also used by migrate_roster.py."""
+    try:
+        from google.auth.transport.requests import Request
+        from google.oauth2.credentials import Credentials
+        from google_auth_oauthlib.flow import InstalledAppFlow
+    except ImportError:
+        die("install the Sheets API packages with: python3 -m pip install -r pipeline/requirements.txt")
+
+    credentials = None
+    if token.exists():
+        credentials = Credentials.from_authorized_user_file(token, scope)
+    if not credentials or not credentials.valid:
+        if credentials and credentials.expired and credentials.refresh_token:
+            credentials.refresh(Request())
+        else:
+            if not OAUTH_CLIENT.exists():
+                die(f"download a Desktop OAuth client and save it to {OAUTH_CLIENT}")
+            credentials = InstalledAppFlow.from_client_secrets_file(
+                OAUTH_CLIENT, scope
+            ).run_local_server(port=0)
+        token.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        token.parent.chmod(0o700)
+        token.write_text(credentials.to_json(), encoding="utf-8")
+        token.chmod(0o600)
+    return credentials
+
+
 def read_sheets_grid(
     spreadsheet_id: str, tab: str, columns: str = "B:F"
 ) -> dict[tuple[int, int], str]:
     """Read some columns of one private Google Sheet tab using local OAuth."""
     try:
-        from google.auth.transport.requests import Request
-        from google.oauth2.credentials import Credentials
-        from google_auth_oauthlib.flow import InstalledAppFlow
         from googleapiclient.discovery import build
     except ImportError:
         die("install the Sheets API packages with: python3 -m pip install -r pipeline/requirements.txt")
@@ -85,23 +111,7 @@ def read_sheets_grid(
 
         credentials, _ = default(scopes=SHEETS_SCOPE)
     else:
-        credentials = None
-        if OAUTH_TOKEN.exists():
-            credentials = Credentials.from_authorized_user_file(OAUTH_TOKEN, SHEETS_SCOPE)
-
-        if not credentials or not credentials.valid:
-            if credentials and credentials.expired and credentials.refresh_token:
-                credentials.refresh(Request())
-            else:
-                if not OAUTH_CLIENT.exists():
-                    die(f"download a Desktop OAuth client and save it to {OAUTH_CLIENT}")
-                credentials = InstalledAppFlow.from_client_secrets_file(
-                    OAUTH_CLIENT, SHEETS_SCOPE
-                ).run_local_server(port=0)
-            OAUTH_TOKEN.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-            OAUTH_TOKEN.parent.chmod(0o700)
-            OAUTH_TOKEN.write_text(credentials.to_json(), encoding="utf-8")
-            OAUTH_TOKEN.chmod(0o600)
+        credentials = oauth_credentials()
 
     try:
         service = build("sheets", "v4", credentials=credentials, cache_discovery=False)
