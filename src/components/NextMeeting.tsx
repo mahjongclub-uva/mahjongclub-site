@@ -1,6 +1,9 @@
 import { getNextMeeting } from "@/lib/data";
-import { IconClock, IconMapPin } from "@tabler/icons-react";
+import { IconBrandInstagram, IconClock, IconMapPin } from "@tabler/icons-react";
+import { SeasonFace } from "@/components/FlowerTile";
+import { TileFace } from "@/components/PlayingTile";
 import { CLUB_TZ, formatMeetingDay, formatMeetingTime } from "@/lib/format";
+import { INSTAGRAM } from "@/lib/site";
 
 /**
  * A card naming the next meeting, beside the calendar (an iframe: loads
@@ -9,12 +12,12 @@ import { CLUB_TZ, formatMeetingDay, formatMeetingTime } from "@/lib/format";
  *
  * Baked in at build time from data/meetings.json, refreshed weekly, so it
  * can be up to a week stale (a Thursday cancellation still shows here; the
- * live calendar underneath is the source of truth). Renders nothing between
- * semesters, when there's no meeting to name.
+ * live calendar underneath is the source of truth). Between semesters,
+ * when there's no meeting to name, it says when the club is back instead.
  */
 export default function NextMeeting() {
   const meeting = getNextMeeting();
-  if (!meeting) return null;
+  if (!meeting) return <BetweenSemesters />;
   const part = (option: Intl.DateTimeFormatOptions) =>
     new Date(meeting.start).toLocaleDateString("en-US", {
       ...option,
@@ -74,6 +77,47 @@ export default function NextMeeting() {
             </div>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The season tile from the club's own set stands in for the date. Worked out
+ * at build time, which runs daily.
+ * shortcut: a gap in the calendar mid-semester also reads as "between
+ * semesters"; give it its own wording if that ever happens.
+ */
+function BetweenSemesters() {
+  const month = Number(
+    new Date().toLocaleDateString("en-US", {
+      month: "numeric",
+      timeZone: CLUB_TZ,
+    }),
+  );
+  // May to September waits for the fall semester; the rest for spring.
+  const fall = month >= 5 && month <= 9;
+  return (
+    <div className="next-meeting">
+      <span className="next-meeting-season" aria-hidden="true">
+        <TileFace>
+          <SeasonFace rank={fall ? 3 : 1} />
+        </TileFace>
+      </span>
+      <div>
+        <p className="next-meeting-label">Between semesters</p>
+        <p className="next-meeting-when">
+          Back in the {fall ? "fall" : "spring"}
+        </p>
+        <p className="next-meeting-detail">
+          {INSTAGRAM ? (
+            <a href={`https://instagram.com/${INSTAGRAM}`}>
+              <IconBrandInstagram size={16} aria-hidden="true" />@{INSTAGRAM}
+            </a>
+          ) : (
+            <span>Dates go up on Instagram</span>
+          )}
+        </p>
       </div>
     </div>
   );
