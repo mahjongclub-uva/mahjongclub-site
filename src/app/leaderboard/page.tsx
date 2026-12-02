@@ -134,7 +134,7 @@ export default function Leaderboard() {
               <li>
                 <b>±</b> each table
               </li>
-              {/* At one table, the search note already says everyone who played shows up. */}
+              {/* At one table, the empty search already says one table puts you on the board. */}
               {tables > 1 && (
                 <li>
                   <b>{tables}</b> tables to rank

@@ -3255,6 +3255,11 @@ main.meeting-page .meeting-seat {
 main.meeting-page .meeting-seat:not(.filled) {
   color: var(--ink-soft);
 }
+/* The tile's base is a shadow drawn below its box; make room so it doesn't
+   sit on the name. Empty tiles are sunk in and have no base. */
+main.meeting-page .meeting-seat .player-tile:not([data-empty]) {
+  margin-block-end: var(--d);
+}
 main.meeting-page .player-chips {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
   gap: 8px;

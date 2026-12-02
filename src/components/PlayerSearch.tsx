@@ -70,11 +70,6 @@ export default function PlayerSearch({
               </button>
             )}
           </div>
-          {!term && (
-            <p className="search-hint">
-              Anyone who has played a scored table shows up here.
-            </p>
-          )}
           <p className="sr-only" id="search-status" role="status">
             {term
               ? `${count} ${count === 1 ? "player" : "players"} found.`
