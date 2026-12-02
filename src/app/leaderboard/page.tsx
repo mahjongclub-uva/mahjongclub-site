@@ -6,8 +6,8 @@ import {
   IconTriangleInvertedFilled,
 } from "@tabler/icons-react";
 import { getCurrentSemester } from "@/lib/data";
-import { SEASON_START, type Standing } from "@/lib/schema";
-import { formatDate } from "@/lib/format";
+import type { Standing } from "@/lib/schema";
+import { SEASON_START, formatDate } from "@/lib/format";
 import { podium } from "@/lib/live";
 import PlayerSearch from "@/components/PlayerSearch";
 import CountUp from "@/components/CountUp";

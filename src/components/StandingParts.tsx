@@ -7,8 +7,8 @@ import { CharacterFace, TileFace } from "@/components/PlayingTile";
 import { RED } from "@/components/TileArtwork";
 import RankTileFlip from "@/components/RankTileFlip";
 import CountUp from "@/components/CountUp";
-import { SEASON_START, type Standing } from "@/lib/schema";
-import { NUMERALS, formatPoints } from "@/lib/format";
+import type { Standing } from "@/lib/schema";
+import { NUMERALS, SEASON_START, formatPoints } from "@/lib/format";
 
 /**
  * A rank as the guide's character tile, turning over to show the number for

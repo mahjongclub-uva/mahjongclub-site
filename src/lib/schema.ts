@@ -7,9 +7,6 @@
 
 import { z } from "zod";
 
-// Defined outside this file so client code can use it without loading zod.
-export { SEASON_START } from "./format.ts";
-
 /**
  * Awards the site can render. The pipeline may emit any subset/order, or
  * none, but not an id missing here (no template for it). To add one: list

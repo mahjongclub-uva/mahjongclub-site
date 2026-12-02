@@ -43,9 +43,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import PlayerTile, { TileName } from "@/components/PlayerTile";
-import { clock, formatShortDate, signed, tileNames } from "@/lib/format";
+import {
+  SEASON_START,
+  clock,
+  formatShortDate,
+  signed,
+  tileNames,
+} from "@/lib/format";
 import { tonightStandings, tonightTables } from "@/lib/live";
-import { SEASON_START, type Meeting as ScheduledMeeting } from "@/lib/schema";
+import type { Meeting as ScheduledMeeting } from "@/lib/schema";
 import { usePoll } from "@/lib/usePoll";
 
 // Net from 0, signed and coloured, like the standings.

@@ -1,4 +1,5 @@
-/** Everyone starts a season at 205 (re-exported by schema.ts). */
+/** Everyone starts a season at 205. Kept out of schema.ts so client code
+ * can use it without loading zod. */
 export const SEASON_START = 205;
 
 /** 一 through 九 by index, with 伍 for five as on the guide's tiles. */
