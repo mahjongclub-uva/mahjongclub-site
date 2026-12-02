@@ -40,7 +40,8 @@ export function liveStandings(
         withheld.add(seat.id);
         continue;
       }
-      // ponytail: unpublished historical nets are absent from the snapshot; wait for the official sync rather than inventing them.
+      // An unranked player's earlier nets aren't in the published file, so
+      // tonight's would land on a made-up total; the official sync adds them.
       if (semester.unranked.some((player) => player.id === seat.id)) continue;
       const row = rows.get(seat.id) ?? {
         id: seat.id,
