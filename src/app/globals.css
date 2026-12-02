@@ -174,25 +174,6 @@ main {
   font-size: var(--text-sm);
 }
 
-.eyebrow {
-  margin: 0 0 var(--space-2);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--sans);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-}
-
-/* A small jade block, the colour of a tile's reverse. Decorative only — the
-   label beside it carries the meaning. */
-.eyebrow::before {
-  content: "";
-  width: 14px;
-  height: 6px;
-  border-radius: 1px;
-}
-
 /* 4. Hero and tiles ======================================================= */
 
 /* Navigation ------------------------------------------------------------- */
@@ -748,11 +729,6 @@ main {
   font-family: var(--display);
   font-size: var(--text-lg);
   color: var(--ink);
-}
-
-.ig-sub {
-  font-size: var(--text-sm);
-  color: var(--ink-soft);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1416,7 +1392,6 @@ h2[id] { scroll-margin-top: 1.5rem; }
 .home-page .ig { width: 100%; min-width: 0; margin: 0; padding: 1.25rem 0; gap: 1.25rem; }
 .home-page .ig-body { min-width: 0; }
 .home-page .ig-handle { font-size: clamp(1.1rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
-.home-page .ig-sub { max-width: 32ch; font-size: 1rem; line-height: 1.6; }
 
 /* The illustrated reference sheet keeps suit names beside the tiles. */
 .guide-page { --content: 64rem; }
@@ -1546,7 +1521,7 @@ h2[id] { scroll-margin-top: 1.5rem; }
 .search-panel { position: relative; padding: clamp(1.3rem, 4vw, 2.6rem); border: 1px solid #243d5838; border-radius: 16px; }
 .search-panel .section-title::after { display: none; }
 .search-panel .section-title { margin-bottom: 1.5rem; }
-.search-panel .eyebrow, .search-panel .section-title { position: relative; }
+.search-panel .section-title { position: relative; }
 /* Give the welcome heading its own row, clear of the photograph. */
 .home-page .section-title#first-night { margin-bottom: 2rem; }
 .home-page .club-photos { margin-top: 0; }
@@ -1619,9 +1594,6 @@ div.link-card { box-shadow: 0 0 0 1px #0000000f; }
 }
 .about-page .section-wrap { max-width: 70rem; }
 .about-page .page-intro { max-width: 42rem; }
-/* The page label as a dark pill, like the guide's lesson labels. */
-.about-page .eyebrow { display: inline-block; width: fit-content; align-self: start; padding: 6px 11px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 0.7rem / 1 var(--sans); letter-spacing: 0.1em; }
-.about-page .eyebrow::before { display: none; }
 .about-page .club-notes ol { max-width: 46rem; }
 
 /* Tab measurements already include the list's padding. */
@@ -1635,7 +1607,6 @@ body::before {
   background-size: 180px 180px, 320px 320px;
   background-repeat: repeat;
 }
-.eyebrow { letter-spacing: 0.1em; }
 .call-guide dt .call-character { display: block; margin-block: 0.6rem; font: 700 2rem var(--font-han, sans-serif), sans-serif; color: var(--tile-letter); letter-spacing: 0; }
 
 /* Solid, tile-like controls in the charcoal palette. */
@@ -1663,8 +1634,7 @@ body::before {
 }
 
 /* Vermilion accents: labels, rules and the focus ring. */
-.section-title::after, .eyebrow::before { background: var(--accent); }
-.eyebrow,
+.section-title::after { background: var(--accent); }
 .call-guide dt span, .hand-group p { color: var(--accent); }
 .call-guide > div { border-color: var(--accent); }
 :focus-visible { outline-color: var(--accent); }
@@ -1703,7 +1673,6 @@ body > main { flex: 1 0 auto; }
 .leaderboard-page { --content: 50rem; --rank-ease: cubic-bezier(0.22, 1, 0.36, 1); }
 .leaderboard-page .page-head { padding-block: 1.25rem 1.25rem; }
 .leaderboard-page .page-head + .section { padding-top: 0; }
-.leaderboard-page .eyebrow { margin-bottom: 0.65rem; }
 .lb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 0; }
 .lb-chip { padding: 7px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--ink-soft); font: 700 0.72rem / 1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
 .lb-chip[data-season] { background: var(--butter); box-shadow: none; color: var(--ink); }
@@ -1778,7 +1747,6 @@ body > main { flex: 1 0 auto; }
 .search-count[data-none] { background: none; box-shadow: inset 0 0 0 1.5px #243d5830; }
 .search-clear { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-inline: 4px 6px; border: 0; border-radius: 12px; background: none; color: var(--ink-soft); cursor: pointer; }
 .search-clear:active { scale: 0.94; }
-.search-hint { margin: 10px 2px 0; color: var(--ink-soft); font-size: 0.85rem; }
 .search-panel .standings { margin-top: 14px; }
 .search-panel mark { border-radius: 3px; background: color-mix(in oklch, var(--butter) 70%, transparent); color: inherit; }
 .search-empty { display: grid; justify-items: center; gap: 10px; margin-top: 14px; padding: 1.6rem 1rem; border-radius: var(--r-md); background: var(--card); box-shadow: 0 0 0 1px #0000000d; text-align: center; }

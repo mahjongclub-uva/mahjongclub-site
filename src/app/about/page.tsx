@@ -38,7 +38,6 @@ export default function About() {
     <main className="about-page">
       <header className="page-head">
         <div className="section-wrap">
-          <p className="eyebrow">About</p>
           <h1 className="page-title">The club</h1>
           <p className="page-intro">{ABOUT.intro}</p>
           {ABOUT_INTRO_PHOTO && (
