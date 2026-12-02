@@ -5,15 +5,11 @@
  * opengraph-image convention, which exports without a .png extension, and
  * GitHub Pages would serve that as a download rather than an image.
  */
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
+import { publicSans } from "@/lib/imageFonts";
 import { CLUB_NAME, TAGLINE, WORDMARK } from "@/lib/site";
 
 export const dynamic = "force-static";
-
-const font = (file: string) =>
-  readFile(path.join(process.cwd(), "node_modules/@fontsource", file));
 
 export async function GET() {
   return new ImageResponse(
@@ -82,22 +78,7 @@ export async function GET() {
     {
       width: 1200,
       height: 630,
-      fonts: [
-        {
-          name: "Public Sans",
-          data: await font(
-            "public-sans/files/public-sans-latin-400-normal.woff",
-          ),
-          weight: 400,
-        },
-        {
-          name: "Public Sans",
-          data: await font(
-            "public-sans/files/public-sans-latin-700-normal.woff",
-          ),
-          weight: 700,
-        },
-      ],
+      fonts: await publicSans(),
     },
   );
 }
