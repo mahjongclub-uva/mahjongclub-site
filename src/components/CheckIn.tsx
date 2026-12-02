@@ -26,6 +26,7 @@ import { MEETING_SERVICE_URL } from "@/lib/site";
 import { tileNames } from "@/lib/format";
 import { BACK_NAMES, facesOn } from "@/lib/avatar";
 import type { Meeting as ScheduledMeeting } from "@/lib/schema";
+import { REDUCED_MOTION } from "@/lib/useReducedMotion";
 
 /** The greeting, then the player's tile with Customize and Randomize beside
  * it; the page underneath keeps the way to a table on screen.
@@ -90,7 +91,7 @@ const pumpkin = <PumpkinFilled />;
 const FACES = ["東", "南", "西", "北", "中", "發", "白"];
 type Outcome = "won" | "lost" | null;
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
-const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const still = () => matchMedia(REDUCED_MOTION).matches;
 
 /**
  * The "…" after "Checking in": three small tiles that turn up random faces

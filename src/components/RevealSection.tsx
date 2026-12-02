@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { REDUCED_MOTION } from "@/lib/useReducedMotion";
 
 /** One cross-browser timeline drives both the rolling tile and its heading. */
 export default function RevealSection({
@@ -22,7 +23,7 @@ export default function RevealSection({
     const headingElement = heading.current;
     if (!sectionElement || !headingElement) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia(REDUCED_MOTION);
     let frame = 0;
 
     // A circle rolling a distance d turns d / (pi * diameter) times. The dot's

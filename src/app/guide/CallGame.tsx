@@ -15,6 +15,7 @@ import {
 import GameTile from "./GameTile";
 import ThrowRow from "./ThrowRow";
 import useKeepFocus from "./useKeepFocus";
+import { REDUCED_MOTION } from "@/lib/useReducedMotion";
 import styles from "./games.module.css";
 
 const HAN: Record<Call, string> = {
@@ -217,9 +218,7 @@ function Round({
                 setPicked(call);
                 if (call === round.answer) return;
                 setMisses(misses + 1);
-                if (
-                  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                )
+                if (!window.matchMedia(REDUCED_MOTION).matches)
                   event.currentTarget.animate(
                     [
                       { transform: "translateX(0)" },
