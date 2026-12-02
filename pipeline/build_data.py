@@ -367,7 +367,9 @@ def aggregate(
                 name,
                 {"net": 0, "tables": 0, "best": None, "games": 0},
             )
-            player["games"] += table.games or 0
+            # One uncounted table makes the total unknown, not smaller.
+            if player["games"] is not None:
+                player["games"] = player["games"] + table.games if table.games else None
             player["net"] += net
             player["tables"] += 1
             player["best"] = net if player["best"] is None else max(player["best"], net)
@@ -405,7 +407,7 @@ def aggregate(
             }
         )
         # Games are counted from when the table pages started writing them,
-        # so this is left out until a player has some.
+        # so this is left out unless every one of a player's tables has a count.
         if player["games"]:
             standings[-1]["games_played"] = player["games"]
 

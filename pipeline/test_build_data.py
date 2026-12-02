@@ -68,7 +68,8 @@ class ScoreImportTests(unittest.TestCase):
         standings, _ = build_data.aggregate([counted, uncounted], roster, 1)
         games = {p["display"]: p.get("games_played") for p in standings}
 
-        self.assertEqual((games["A"], games["B"], games["E"]), (12, 12, None))
+        # A played an uncounted table too, so 12 would understate A's games.
+        self.assertEqual((games["A"], games["B"], games["E"]), (None, 12, None))
 
 
 class PrivateLogTests(unittest.TestCase):
