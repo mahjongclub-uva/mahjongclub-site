@@ -1,6 +1,6 @@
 import type { Results, ResultTable, Room } from "./meeting.ts";
 import type { Semester } from "./schema.ts";
-import { SEASON_START } from "./format.ts";
+import { SEASON_START, seasonScore } from "./format.ts";
 
 type LiveStanding = {
   id: string;
@@ -23,7 +23,7 @@ export function liveStandings(
         display: player.display,
         rank: player.rank,
         before: player.rank,
-        points: SEASON_START + player.total_net,
+        points: seasonScore(player.total_net),
         tables: player.tables_played,
       } as LiveStanding,
     ]),

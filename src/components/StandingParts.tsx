@@ -8,7 +8,7 @@ import { RED } from "@/components/TileArtwork";
 import RankTileFlip from "@/components/RankTileFlip";
 import CountUp from "@/components/CountUp";
 import type { Standing } from "@/lib/schema";
-import { NUMERALS, SEASON_START, formatPoints } from "@/lib/format";
+import { NUMERALS, formatPoints, seasonScore } from "@/lib/format";
 
 /**
  * A rank as the guide's character tile, turning over to show the number for
@@ -91,7 +91,7 @@ export function StandingRow({
 }) {
   const name = player.display;
   const at = match ? name.toLocaleLowerCase().indexOf(match) : -1;
-  const score = SEASON_START + player.total_net;
+  const score = seasonScore(player.total_net);
   return (
     <li
       className="standing"

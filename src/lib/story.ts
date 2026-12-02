@@ -1,4 +1,4 @@
-import { SEASON_START, formatShortDate } from "./format.ts";
+import { formatShortDate, seasonScore } from "./format.ts";
 import type { Semester } from "./schema.ts";
 
 /** Places moved since the last meeting, as a story chip. */
@@ -24,7 +24,7 @@ export function storyBoard(semester: Semester) {
   const top: StoryEntry[] = semester.standings.slice(0, 9).map((s) => ({
     rank: s.rank,
     name: s.display,
-    score: SEASON_START + s.total_net,
+    score: seasonScore(s.total_net),
     move: storyMove(s.rank_change),
   }));
 

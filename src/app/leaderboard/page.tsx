@@ -7,7 +7,7 @@ import {
 } from "@tabler/icons-react";
 import { getCurrentSemester } from "@/lib/data";
 import type { Standing } from "@/lib/schema";
-import { SEASON_START, formatDate } from "@/lib/format";
+import { SEASON_START, formatDate, seasonScore } from "@/lib/format";
 import { podium } from "@/lib/live";
 import PlayerSearch from "@/components/PlayerSearch";
 import CountUp from "@/components/CountUp";
@@ -21,7 +21,7 @@ export default function Leaderboard() {
   const semester = getCurrentSemester();
   const shown = semester.standings.slice(0, SHOWN);
   const top = podium(shown);
-  const score = (player: Standing) => SEASON_START + player.total_net;
+  const score = (player: Standing) => seasonScore(player.total_net);
   const tables = semester.min_tables_to_rank;
 
   return (

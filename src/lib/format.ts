@@ -1,6 +1,8 @@
 /** Everyone starts a season at 205. Kept out of schema.ts so client code
  * can use it without loading zod. */
 export const SEASON_START = 205;
+/** A season score: the start plus every table's net. */
+export const seasonScore = (net: number) => SEASON_START + net;
 
 /** 一 through 九 by index, with 伍 for five as on the guide's tiles. */
 export const NUMERALS = ["", ..."一二三四伍六七八九"];
