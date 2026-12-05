@@ -2,8 +2,8 @@
   "schema_version": 1,
   "id": "fall-2026",
   "label": "Fall 2026",
-  "sessions": 8,
-  "last_session": "2026-11-20",
+  "sessions": 9,
+  "last_session": "2026-12-04",
   "min_tables_to_rank": 1,
   "standings": [
     {
@@ -14,199 +14,194 @@
       "best_table": 265,
       "total_net": 444,
       "avg_net": 40.4,
-      "games_played": 24,
       "rank_change": 0
     },
     {
       "id": "p010",
       "rank": 2,
       "display": "Eddie Z.",
-      "tables_played": 9,
+      "tables_played": 11,
       "best_table": 290,
-      "total_net": 369,
-      "avg_net": 41.0,
-      "games_played": 35,
+      "total_net": 381,
+      "avg_net": 34.6,
       "rank_change": 0
     },
     {
       "id": "p007",
       "rank": 3,
       "display": "Benjamin L.",
-      "tables_played": 6,
+      "tables_played": 8,
       "best_table": 285,
-      "total_net": 342,
-      "avg_net": 57.0,
-      "games_played": 13,
+      "total_net": 364,
+      "avg_net": 45.5,
       "rank_change": 0
     },
     {
-      "id": "p035",
+      "id": "p092",
       "rank": 4,
+      "display": "Marko C.",
+      "tables_played": 3,
+      "best_table": 140,
+      "total_net": 213,
+      "avg_net": 71.0,
+      "games_played": 11,
+      "rank_change": 2
+    },
+    {
+      "id": "p035",
+      "rank": 5,
       "display": "Jun L.",
       "tables_played": 3,
       "best_table": 95,
       "total_net": 191,
       "avg_net": 63.7,
-      "rank_change": 0
+      "rank_change": -1
     },
     {
-      "id": "p020",
-      "rank": 5,
-      "display": "Lily P.",
-      "tables_played": 10,
-      "best_table": 277,
-      "total_net": 117,
-      "avg_net": 11.7,
-      "games_played": 30,
-      "rank_change": 0
-    },
-    {
-      "id": "p092",
+      "id": "p101",
       "rank": 6,
-      "display": "Marko C.",
-      "tables_played": 1,
-      "best_table": 82,
-      "total_net": 82,
-      "avg_net": 82.0,
+      "display": "Jayden Z.",
+      "tables_played": 2,
+      "best_table": 198,
+      "total_net": 182,
+      "avg_net": 91.0,
       "games_played": 5,
-      "rank_change": 0
-    },
-    {
-      "id": "p098",
-      "rank": 7,
-      "display": "Belca",
-      "tables_played": 3,
-      "best_table": 81,
-      "total_net": 43,
-      "avg_net": 14.3,
-      "games_played": 11,
       "rank_change": null
     },
     {
-      "id": "p073",
+      "id": "p020",
+      "rank": 7,
+      "display": "Lily P.",
+      "tables_played": 12,
+      "best_table": 277,
+      "total_net": 109,
+      "avg_net": 9.1,
+      "rank_change": -2
+    },
+    {
+      "id": "p061",
       "rank": 8,
+      "display": "Alex F.",
+      "tables_played": 1,
+      "best_table": 41,
+      "total_net": 41,
+      "avg_net": 41.0,
+      "games_played": 3,
+      "rank_change": null
+    },
+    {
+      "id": "p032",
+      "rank": 9,
+      "display": "Belca D.",
+      "tables_played": 4,
+      "best_table": 81,
+      "total_net": 31,
+      "avg_net": 7.8,
+      "rank_change": -2
+    },
+    {
+      "id": "p073",
+      "rank": 10,
       "display": "Benjamin G.",
       "tables_played": 2,
       "best_table": 64,
       "total_net": 23,
       "avg_net": 11.5,
       "games_played": 8,
-      "rank_change": 0
+      "rank_change": -2
     },
     {
       "id": "p057",
-      "rank": 9,
+      "rank": 11,
       "display": "Frances L.",
       "tables_played": 4,
       "best_table": 44,
       "total_net": 21,
       "avg_net": 5.2,
-      "games_played": 3,
+      "rank_change": -2
+    },
+    {
+      "id": "p097",
+      "rank": 12,
+      "display": "Brielle B.",
+      "tables_played": 2,
+      "best_table": 44,
+      "total_net": 17,
+      "avg_net": 8.5,
+      "games_played": 8,
       "rank_change": 6
     },
     {
-      "id": "p099",
-      "rank": 10,
-      "display": "Baron P.",
-      "tables_played": 1,
-      "best_table": 13,
-      "total_net": 13,
-      "avg_net": 13.0,
-      "games_played": 3,
-      "rank_change": null
-    },
-    {
       "id": "p027",
-      "rank": 11,
+      "rank": 13,
       "display": "Sean P.",
-      "tables_played": 8,
+      "tables_played": 9,
       "best_table": 103,
-      "total_net": 12,
-      "avg_net": 1.5,
-      "games_played": 17,
-      "rank_change": -4
-    },
-    {
-      "id": "p058",
-      "rank": 12,
-      "display": "Derek Z.",
-      "tables_played": 3,
-      "best_table": 11,
-      "total_net": 5,
-      "avg_net": 1.7,
-      "rank_change": -3
+      "total_net": 3,
+      "avg_net": 0.3,
+      "rank_change": -2
     },
     {
       "id": "p039",
-      "rank": 13,
+      "rank": 14,
       "display": "Tyler S.",
       "tables_played": 1,
       "best_table": -3,
       "total_net": -3,
       "avg_net": -3.0,
-      "rank_change": -3
+      "rank_change": -1
+    },
+    {
+      "id": "p099",
+      "rank": 15,
+      "display": "Baron P.",
+      "tables_played": 3,
+      "best_table": 48,
+      "total_net": -5,
+      "avg_net": -1.7,
+      "games_played": 8,
+      "rank_change": -5
     },
     {
       "id": "p100",
-      "rank": 14,
+      "rank": 16,
       "display": "Jude Y.",
       "tables_played": 1,
       "best_table": -7,
       "total_net": -7,
       "avg_net": -7.0,
       "games_played": 3,
-      "rank_change": null
-    },
-    {
-      "id": "p032",
-      "rank": 15,
-      "display": "Belca D.",
-      "tables_played": 1,
-      "best_table": -12,
-      "total_net": -12,
-      "avg_net": -12.0,
-      "rank_change": -4
+      "rank_change": -2
     },
     {
       "id": "p060",
-      "rank": 16,
+      "rank": 17,
       "display": "Ricky W.",
       "tables_played": 1,
       "best_table": -13,
       "total_net": -13,
       "avg_net": -13.0,
-      "rank_change": -4
+      "rank_change": -2
     },
     {
       "id": "p034",
-      "rank": 17,
+      "rank": 18,
       "display": "Joyce Z.",
       "tables_played": 1,
       "best_table": -16,
       "total_net": -16,
       "avg_net": -16.0,
-      "rank_change": -4
+      "rank_change": -2
     },
     {
       "id": "p037",
-      "rank": 18,
+      "rank": 19,
       "display": "Matthew J.",
       "tables_played": 1,
       "best_table": -17,
       "total_net": -17,
       "avg_net": -17.0,
-      "rank_change": -4
-    },
-    {
-      "id": "p097",
-      "rank": 19,
-      "display": "Brielle B.",
-      "tables_played": 1,
-      "best_table": -27,
-      "total_net": -27,
-      "avg_net": -27.0,
-      "games_played": 3,
-      "rank_change": null
+      "rank_change": -2
     },
     {
       "id": "p088",
@@ -217,7 +212,7 @@
       "total_net": -36,
       "avg_net": -36.0,
       "games_played": 3,
-      "rank_change": -4
+      "rank_change": -1
     },
     {
       "id": "p042",
@@ -227,39 +222,39 @@
       "best_table": -22,
       "total_net": -49,
       "avg_net": -24.5,
-      "rank_change": -3
-    },
-    {
-      "id": "p036",
-      "rank": 22,
-      "display": "Kevin L.",
-      "tables_played": 10,
-      "best_table": 143,
-      "total_net": -49,
-      "avg_net": -4.9,
-      "games_played": 12,
-      "rank_change": -3
+      "rank_change": -1
     },
     {
       "id": "p074",
-      "rank": 23,
+      "rank": 22,
       "display": "Gavin A.",
       "tables_played": 2,
       "best_table": -33,
       "total_net": -69,
       "avg_net": -34.5,
       "games_played": 8,
-      "rank_change": -3
+      "rank_change": 0
     },
     {
       "id": "p043",
-      "rank": 24,
+      "rank": 23,
       "display": "Mingxi L.",
       "tables_played": 2,
       "best_table": -3,
       "total_net": -76,
       "avg_net": -38.0,
-      "rank_change": -3
+      "rank_change": 0
+    },
+    {
+      "id": "p102",
+      "rank": 24,
+      "display": "Ryan P.",
+      "tables_played": 2,
+      "best_table": -16,
+      "total_net": -82,
+      "avg_net": -41.0,
+      "games_played": 5,
+      "rank_change": null
     },
     {
       "id": "p024",
@@ -269,62 +264,88 @@
       "best_table": 18,
       "total_net": -90,
       "avg_net": -30.0,
-      "games_played": 8,
-      "rank_change": -3
+      "rank_change": -1
     },
     {
-      "id": "p017",
+      "id": "p103",
       "rank": 26,
-      "display": "Kevin J.",
-      "tables_played": 4,
-      "best_table": 115,
-      "total_net": -136,
-      "avg_net": -34.0,
-      "games_played": 16,
-      "rank_change": -3
+      "display": "Kunal A.",
+      "tables_played": 1,
+      "best_table": -92,
+      "total_net": -92,
+      "avg_net": -92.0,
+      "games_played": 5,
+      "rank_change": null
     },
     {
-      "id": "p056",
+      "id": "p058",
       "rank": 27,
-      "display": "XiaoYi L.",
-      "tables_played": 8,
-      "best_table": 53,
-      "total_net": -165,
-      "avg_net": -20.6,
-      "games_played": 27,
-      "rank_change": -3
+      "display": "Derek Z.",
+      "tables_played": 5,
+      "best_table": 11,
+      "total_net": -96,
+      "avg_net": -19.2,
+      "rank_change": -15
     },
     {
       "id": "p062",
       "rank": 28,
       "display": "Jess Z.",
-      "tables_played": 7,
-      "best_table": 26,
-      "total_net": -166,
-      "avg_net": -23.7,
-      "games_played": 25,
-      "rank_change": -11
+      "tables_played": 8,
+      "best_table": 33,
+      "total_net": -133,
+      "avg_net": -16.6,
+      "games_played": 28,
+      "rank_change": -1
+    },
+    {
+      "id": "p017",
+      "rank": 29,
+      "display": "Kevin J.",
+      "tables_played": 4,
+      "best_table": 115,
+      "total_net": -136,
+      "avg_net": -34.0,
+      "rank_change": -4
+    },
+    {
+      "id": "p056",
+      "rank": 30,
+      "display": "XiaoYi L.",
+      "tables_played": 8,
+      "best_table": 53,
+      "total_net": -165,
+      "avg_net": -20.6,
+      "rank_change": -4
+    },
+    {
+      "id": "p036",
+      "rank": 31,
+      "display": "Kevin L.",
+      "tables_played": 12,
+      "best_table": 143,
+      "total_net": -188,
+      "avg_net": -15.7,
+      "rank_change": -10
     },
     {
       "id": "p033",
-      "rank": 29,
+      "rank": 32,
       "display": "Daniel S.",
-      "tables_played": 8,
+      "tables_played": 9,
       "best_table": 220,
-      "total_net": -224,
-      "avg_net": -28.0,
-      "games_played": 10,
+      "total_net": -240,
+      "avg_net": -26.7,
       "rank_change": -4
     },
     {
       "id": "p008",
-      "rank": 30,
+      "rank": 33,
       "display": "Brittney M.",
       "tables_played": 9,
       "best_table": 132,
       "total_net": -507,
       "avg_net": -56.3,
-      "games_played": 4,
       "rank_change": -4
     }
   ],
