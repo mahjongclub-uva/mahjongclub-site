@@ -12,13 +12,10 @@ on:
     - cron: "5 2 * * 6"
   workflow_dispatch:
 
-permissions:
-  # Needed only to start the Checks workflow on the proposal branch.
-  actions: write
-  contents: write
-  id-token: write
-  pull-requests: write
-  issues: write
+# Each job grants its own. The Google identity (id-token) stays in the import
+# job, which runs no npm: any step holding it can mint a fresh token that reads
+# the Roster, so deleting the credential file is not enough.
+permissions: {}
 
 concurrency:
   group: score-update
@@ -29,8 +26,14 @@ env:
   FAILURE_TITLE: Score update is failing
 
 jobs:
-  propose:
+  import:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      ready: ${{ steps.config.outputs.ready }}
+      sha: ${{ steps.import.outputs.sha }}
     steps:
       # main as it is now, not the commit the run was queued on: a slot GitHub
       # starts late may follow one that already merged this week's update.
@@ -102,36 +105,87 @@ jobs:
         run: python -m pip install -r pipeline/requirements.txt
 
       - name: Read the score Sheet and build public data
+        id: import
         if: steps.config.outputs.ready == 'true'
         env:
           SCORES_SPREADSHEET_ID: ${{ vars.SCORES_SPREADSHEET_ID }}
         run: |
           set -o pipefail
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           python pipeline/build_data.py --semester fall-2026 --spreadsheet-id "$SCORES_SPREADSHEET_ID" 2>&1 \
             | tee "$RUNNER_TEMP/score-update.log"
 
-      # npm runs third-party code next, so the Google credential leaves the
-      # disk first. Nothing after this step needs it.
-      - name: Remove the Google credential
-        if: always() && steps.config.outputs.ready == 'true'
-        run: rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
-
-      # The bot's pull request gets no checks of its own, so check the data here.
-      - uses: actions/setup-node@v7
+      # Only the public output crosses to the next job; it holds display names
+      # only, which the pull request publishes anyway.
+      - uses: actions/upload-artifact@v7
         if: steps.config.outputs.ready == 'true'
+        with:
+          name: public-data
+          path: |
+            data/meta.json
+            data/semesters/
+          retention-days: 1
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.config.outputs.ready == 'true'
+        with:
+          name: log-import
+          path: ${{ runner.temp }}/score-update.log
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # The bot's pull request gets no checks of its own, so check the data here.
+  # npm runs third-party code, so this job can read and nothing more.
+  verify:
+    needs: import
+    if: needs.import.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.import.outputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: public-data
+          path: data
+
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
 
       - name: Check the site builds with this data
-        if: steps.config.outputs.ready == 'true'
         run: |
           npm ci
           npm test
           npm run build
 
+  # Only git and gh run here: no npm, no third-party code.
+  publish:
+    needs: [import, verify]
+    runs-on: ubuntu-latest
+    permissions:
+      # actions: write starts and approves the Checks run on the proposal branch.
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      # The same main commit the import read, so the data matches the code.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.import.outputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: public-data
+          path: data
+
       - name: Propose, check and merge the score update
-        if: steps.config.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -197,7 +251,7 @@ jobs:
             sleep 10
           done
           if [ -z "$run" ]; then
-            echo "The Checks run never started." >> "$RUNNER_TEMP/score-update.log"
+            echo "The Checks run never started." >> "$RUNNER_TEMP/publish.log"
             exit 1
           fi
           gh run watch "$run" --exit-status
@@ -219,17 +273,42 @@ jobs:
           # A merge made with this token does not start the deploy on its own.
           gh workflow run deploy.yml --ref main
 
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: log-publish
+          path: ${{ runner.temp }}/publish.log
+          if-no-files-found: ignore
+          retention-days: 1
+
+  report:
+    needs: [import, verify, publish]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # No checkout here, so gh is told the repository.
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        if: contains(needs.*.result, 'failure')
+        continue-on-error: true
+        with:
+          pattern: log-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/logs
+
       # Messages from build_data.py name tables and counts, never players.
       - name: Report the failure in an issue
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: contains(needs.*.result, 'failure')
         run: |
           {
             echo "The last score update failed, so the leaderboard is not being refreshed."
             echo
             echo '```'
-            tail -n 20 "$RUNNER_TEMP/score-update.log" 2>/dev/null || echo "No log; see the run."
+            tail -q -n 20 "$RUNNER_TEMP"/logs/*.log 2>/dev/null || echo "No log; see the run."
             echo '```'
             echo
             echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
@@ -242,9 +321,7 @@ jobs:
           fi
 
       - name: Close the failure issue once it works again
-        if: success() && steps.config.outputs.ready == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: needs.publish.result == 'success'
         run: |
           issue="$(gh issue list --state open --search "\"$FAILURE_TITLE\" in:title" --json number --jq '.[0].number // empty')"
           if [ -n "$issue" ]; then
