@@ -170,10 +170,10 @@ def parse_date(serial: str | None) -> str | None:
 #     Table 3                             12 games  <- block starts; F is
 #                                                      how many games it ran
 #     Player       Points   Net    <date> <- the session date lives here
-#     Kevin Jiang  154      -51
-#     Loy Luo      178      -27
-#     Bailee Ng    190      -15
-#     Yongnian     298       93
+#     Alex Moreno  160      -45
+#     Sam Okafor   175      -30
+#     Priya Nair   195      -10
+#     Casey Hale   290       85
 #     (blank row)
 #
 # Blocks with no players are blank templates and are skipped. Columns to the
