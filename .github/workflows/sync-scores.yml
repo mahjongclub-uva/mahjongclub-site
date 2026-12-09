@@ -153,10 +153,10 @@ jobs:
           name: public-data
           path: data
 
+      # No npm cache: a weekly run doesn't need the time saved.
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
 
       - name: Check the site builds with this data
         run: |
