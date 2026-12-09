@@ -143,10 +143,23 @@ jobs:
     permissions:
       contents: read
     steps:
+      # main by name, not the import's sha: npm runs here, and CodeQL treats a
+      # commit passed in from another job as untrusted.
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.import.outputs.sha }}
+          ref: main
           persist-credentials: false
+
+      # If main moved since the import read it, the data may not match the
+      # code. Re-running only failed jobs keeps the old sha, so re-run it all.
+      - name: Check main is the commit the import read
+        env:
+          IMPORTED: ${{ needs.import.outputs.sha }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$IMPORTED" ]; then
+            echo "::error::main moved since the import read $IMPORTED. Re-run the whole workflow."
+            exit 1
+          fi
 
       - uses: actions/download-artifact@v8
         with:
