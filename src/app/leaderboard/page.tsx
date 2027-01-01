@@ -23,6 +23,9 @@ export default function Leaderboard() {
   const top = podium(shown);
   const score = (player: Standing) => seasonScore(player.total_net);
   const tables = semester.min_tables_to_rank;
+  const hasMovement = semester.standings.some(
+    (player) => player.rank_change !== undefined,
+  );
 
   return (
     <main className="leaderboard-page">
@@ -33,12 +36,17 @@ export default function Leaderboard() {
             <span className="lb-chip" data-season>
               {semester.label}
             </span>
-            {semester.last_session && (
+            {(semester.last_session || semester.final) && (
               <span className="lb-chip">
-                {semester.final ? "Final" : "Updated"}{" "}
-                <time dateTime={semester.last_session}>
-                  {formatDate(semester.last_session)}
-                </time>
+                {semester.final ? "Final" : "Updated"}
+                {semester.last_session && (
+                  <>
+                    {" "}
+                    <time dateTime={semester.last_session}>
+                      {formatDate(semester.last_session)}
+                    </time>
+                  </>
+                )}
               </span>
             )}
           </p>
@@ -120,6 +128,7 @@ export default function Leaderboard() {
         standings={semester.standings}
         unranked={semester.unranked}
         minTables={tables}
+        final={semester.final}
       />
 
       <section className="section">
@@ -140,13 +149,15 @@ export default function Leaderboard() {
                   <b>{tables}</b> tables to rank
                 </li>
               )}
-              <li>
-                <b aria-hidden="true">
-                  <IconTriangleFilled />
-                  <IconTriangleInvertedFilled />
-                </b>
-                places moved
-              </li>
+              {hasMovement && (
+                <li>
+                  <b aria-hidden="true">
+                    <IconTriangleFilled />
+                    <IconTriangleInvertedFilled />
+                  </b>
+                  places moved
+                </li>
+              )}
             </ul>
             <p>
               Points come from wins, special hands, and flower and gold

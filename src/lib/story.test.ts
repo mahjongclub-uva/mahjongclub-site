@@ -89,8 +89,18 @@ test("a tie for third stays together below the podium", () => {
   );
 });
 
-test("a finished season says final only when the data says so", () => {
+test("a finished season says final only when the data says so, even without a session date", () => {
   const board = semester([player(1, 1, 90)]);
   assert.equal(storyBoard(board).final, false);
+  assert.equal(storyBoard(board).badge, "Official · Fri, Oct 16");
+  assert.equal(storyBoard({ ...board, last_session: null }).badge, null);
   assert.equal(storyBoard({ ...board, final: true }).final, true);
+  assert.equal(
+    storyBoard({ ...board, final: true }).badge,
+    "Final · Fri, Oct 16",
+  );
+  assert.equal(
+    storyBoard({ ...board, final: true, last_session: null }).badge,
+    "Final",
+  );
 });

@@ -10,10 +10,12 @@ export default function PlayerSearch({
   standings,
   unranked,
   minTables,
+  final = false,
 }: {
   standings: Standing[];
   unranked: Unranked[];
   minTables: number;
+  final?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const term = query.trim().toLocaleLowerCase();
@@ -77,14 +79,23 @@ export default function PlayerSearch({
           </p>
           {term && count === 0 && (
             <div className="search-empty">
-              <strong>Not on the board yet</strong>
-              <p>
-                Play {minTables === 1 ? "one table" : `${minTables} tables`} at
-                a meeting and you’re on it.
-              </p>
-              <Link href="/#when">
-                Next meeting <IconArrowRight size={18} aria-hidden="true" />
-              </Link>
+              {final ? (
+                <>
+                  <strong>No matching player</strong>
+                  <p>Check the spelling or try a first name.</p>
+                </>
+              ) : (
+                <>
+                  <strong>Not on the board yet</strong>
+                  <p>
+                    Play {minTables === 1 ? "one table" : `${minTables} tables`}{" "}
+                    at a meeting and you’re on it.
+                  </p>
+                  <Link href="/#when">
+                    Next meeting <IconArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </>
+              )}
             </div>
           )}
           {count > 0 && (
