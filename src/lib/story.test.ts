@@ -88,3 +88,9 @@ test("a tie for third stays together below the podium", () => {
     [3, 3],
   );
 });
+
+test("a finished season says final only when the data says so", () => {
+  const board = semester([player(1, 1, 90)]);
+  assert.equal(storyBoard(board).final, false);
+  assert.equal(storyBoard({ ...board, final: true }).final, true);
+});

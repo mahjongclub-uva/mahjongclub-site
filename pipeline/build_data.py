@@ -48,6 +48,8 @@ SEMESTERS = [
         "label": "Fall 2026",
         "tab": "Fall Points Tracking",
         "min_tables": 1,
+        # The season is over: the site says "Final" and shows no weekly moves.
+        "final": True,
     },
 ]
 
@@ -516,7 +518,8 @@ def main() -> None:
     roster = read_roster_tab(spreadsheet_id, names)
 
     standings, unranked = aggregate(tables, roster, config["min_tables"])
-    add_rank_changes(standings, tables, roster, config["min_tables"])
+    if not config.get("final"):
+        add_rank_changes(standings, tables, roster, config["min_tables"])
     # Only tables with a date count as a session. An undated table still
     # counts toward the standings; see check_tables.
     dates = sorted({table.date for table in tables if table.date})
@@ -532,6 +535,8 @@ def main() -> None:
         "unranked": unranked,
         "awards": build_awards(tables, roster),
     }
+    if config.get("final"):
+        semester_data["final"] = True
     write_json(
         DATA_DIR / "semesters" / f"{config['id']}.json",
         semester_data,

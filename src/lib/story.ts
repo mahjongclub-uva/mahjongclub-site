@@ -45,6 +45,7 @@ export function storyBoard(semester: Semester) {
 
   return {
     label: semester.label,
+    final: semester.final === true,
     date,
     podium,
     rows: top.slice(podium.length),

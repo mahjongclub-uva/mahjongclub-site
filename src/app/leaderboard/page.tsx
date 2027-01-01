@@ -35,7 +35,7 @@ export default function Leaderboard() {
             </span>
             {semester.last_session && (
               <span className="lb-chip">
-                Updated{" "}
+                {semester.final ? "Final" : "Updated"}{" "}
                 <time dateTime={semester.last_session}>
                   {formatDate(semester.last_session)}
                 </time>

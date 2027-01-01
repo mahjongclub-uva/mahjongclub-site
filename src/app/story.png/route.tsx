@@ -360,7 +360,7 @@ export async function GET() {
                 background: "#1f4d3d",
               }}
             />
-            {`Official · ${story.date}`}
+            {`${story.final ? "Final" : "Official"} · ${story.date}`}
           </div>
         )}
       </div>
