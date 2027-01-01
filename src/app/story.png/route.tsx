@@ -336,7 +336,7 @@ export async function GET() {
         >
           Leaderboard
         </div>
-        {story.date && (
+        {story.badge && (
           <div
             style={{
               display: "flex",
@@ -360,7 +360,7 @@ export async function GET() {
                 background: "#1f4d3d",
               }}
             />
-            {`Official · ${story.date}`}
+            {story.badge}
           </div>
         )}
       </div>

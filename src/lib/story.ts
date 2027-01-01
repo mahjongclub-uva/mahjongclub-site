@@ -43,9 +43,20 @@ export function storyBoard(semester: Semester) {
   const cut = top[3]?.rank;
   const podium = top.slice(0, 3).filter((e) => e.rank !== cut);
 
+  const final = semester.final === true;
+  const badge = final
+    ? date
+      ? `Final · ${date}`
+      : "Final"
+    : date
+      ? `Official · ${date}`
+      : null;
+
   return {
     label: semester.label,
+    final,
     date,
+    badge,
     podium,
     rows: top.slice(podium.length),
     climb,

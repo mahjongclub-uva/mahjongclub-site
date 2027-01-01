@@ -13,8 +13,7 @@
       "tables_played": 11,
       "best_table": 265,
       "total_net": 444,
-      "avg_net": 40.4,
-      "rank_change": 0
+      "avg_net": 40.4
     },
     {
       "id": "p010",
@@ -23,8 +22,7 @@
       "tables_played": 11,
       "best_table": 290,
       "total_net": 381,
-      "avg_net": 34.6,
-      "rank_change": 0
+      "avg_net": 34.6
     },
     {
       "id": "p007",
@@ -33,8 +31,7 @@
       "tables_played": 8,
       "best_table": 285,
       "total_net": 364,
-      "avg_net": 45.5,
-      "rank_change": 0
+      "avg_net": 45.5
     },
     {
       "id": "p092",
@@ -44,8 +41,7 @@
       "best_table": 140,
       "total_net": 213,
       "avg_net": 71.0,
-      "games_played": 11,
-      "rank_change": 2
+      "games_played": 11
     },
     {
       "id": "p035",
@@ -54,8 +50,7 @@
       "tables_played": 3,
       "best_table": 95,
       "total_net": 191,
-      "avg_net": 63.7,
-      "rank_change": -1
+      "avg_net": 63.7
     },
     {
       "id": "p101",
@@ -65,8 +60,7 @@
       "best_table": 198,
       "total_net": 182,
       "avg_net": 91.0,
-      "games_played": 5,
-      "rank_change": null
+      "games_played": 5
     },
     {
       "id": "p020",
@@ -75,8 +69,7 @@
       "tables_played": 12,
       "best_table": 277,
       "total_net": 109,
-      "avg_net": 9.1,
-      "rank_change": -2
+      "avg_net": 9.1
     },
     {
       "id": "p061",
@@ -86,8 +79,7 @@
       "best_table": 41,
       "total_net": 41,
       "avg_net": 41.0,
-      "games_played": 3,
-      "rank_change": null
+      "games_played": 3
     },
     {
       "id": "p032",
@@ -96,8 +88,7 @@
       "tables_played": 4,
       "best_table": 81,
       "total_net": 31,
-      "avg_net": 7.8,
-      "rank_change": -2
+      "avg_net": 7.8
     },
     {
       "id": "p073",
@@ -107,8 +98,7 @@
       "best_table": 64,
       "total_net": 23,
       "avg_net": 11.5,
-      "games_played": 8,
-      "rank_change": -2
+      "games_played": 8
     },
     {
       "id": "p057",
@@ -117,8 +107,7 @@
       "tables_played": 4,
       "best_table": 44,
       "total_net": 21,
-      "avg_net": 5.2,
-      "rank_change": -2
+      "avg_net": 5.2
     },
     {
       "id": "p097",
@@ -128,8 +117,7 @@
       "best_table": 44,
       "total_net": 17,
       "avg_net": 8.5,
-      "games_played": 8,
-      "rank_change": 6
+      "games_played": 8
     },
     {
       "id": "p027",
@@ -138,8 +126,7 @@
       "tables_played": 9,
       "best_table": 103,
       "total_net": 3,
-      "avg_net": 0.3,
-      "rank_change": -2
+      "avg_net": 0.3
     },
     {
       "id": "p039",
@@ -148,8 +135,7 @@
       "tables_played": 1,
       "best_table": -3,
       "total_net": -3,
-      "avg_net": -3.0,
-      "rank_change": -1
+      "avg_net": -3.0
     },
     {
       "id": "p099",
@@ -159,8 +145,7 @@
       "best_table": 48,
       "total_net": -5,
       "avg_net": -1.7,
-      "games_played": 8,
-      "rank_change": -5
+      "games_played": 8
     },
     {
       "id": "p100",
@@ -170,8 +155,7 @@
       "best_table": -7,
       "total_net": -7,
       "avg_net": -7.0,
-      "games_played": 3,
-      "rank_change": -2
+      "games_played": 3
     },
     {
       "id": "p060",
@@ -180,8 +164,7 @@
       "tables_played": 1,
       "best_table": -13,
       "total_net": -13,
-      "avg_net": -13.0,
-      "rank_change": -2
+      "avg_net": -13.0
     },
     {
       "id": "p034",
@@ -190,8 +173,7 @@
       "tables_played": 1,
       "best_table": -16,
       "total_net": -16,
-      "avg_net": -16.0,
-      "rank_change": -2
+      "avg_net": -16.0
     },
     {
       "id": "p037",
@@ -200,8 +182,7 @@
       "tables_played": 1,
       "best_table": -17,
       "total_net": -17,
-      "avg_net": -17.0,
-      "rank_change": -2
+      "avg_net": -17.0
     },
     {
       "id": "p088",
@@ -211,8 +192,7 @@
       "best_table": -36,
       "total_net": -36,
       "avg_net": -36.0,
-      "games_played": 3,
-      "rank_change": -1
+      "games_played": 3
     },
     {
       "id": "p042",
@@ -221,8 +201,7 @@
       "tables_played": 2,
       "best_table": -22,
       "total_net": -49,
-      "avg_net": -24.5,
-      "rank_change": -1
+      "avg_net": -24.5
     },
     {
       "id": "p074",
@@ -232,8 +211,7 @@
       "best_table": -33,
       "total_net": -69,
       "avg_net": -34.5,
-      "games_played": 8,
-      "rank_change": 0
+      "games_played": 8
     },
     {
       "id": "p043",
@@ -242,8 +220,7 @@
       "tables_played": 2,
       "best_table": -3,
       "total_net": -76,
-      "avg_net": -38.0,
-      "rank_change": 0
+      "avg_net": -38.0
     },
     {
       "id": "p102",
@@ -253,8 +230,7 @@
       "best_table": -16,
       "total_net": -82,
       "avg_net": -41.0,
-      "games_played": 5,
-      "rank_change": null
+      "games_played": 5
     },
     {
       "id": "p024",
@@ -263,8 +239,7 @@
       "tables_played": 3,
       "best_table": 18,
       "total_net": -90,
-      "avg_net": -30.0,
-      "rank_change": -1
+      "avg_net": -30.0
     },
     {
       "id": "p103",
@@ -274,8 +249,7 @@
       "best_table": -92,
       "total_net": -92,
       "avg_net": -92.0,
-      "games_played": 5,
-      "rank_change": null
+      "games_played": 5
     },
     {
       "id": "p058",
@@ -284,8 +258,7 @@
       "tables_played": 5,
       "best_table": 11,
       "total_net": -96,
-      "avg_net": -19.2,
-      "rank_change": -15
+      "avg_net": -19.2
     },
     {
       "id": "p062",
@@ -295,8 +268,7 @@
       "best_table": 33,
       "total_net": -133,
       "avg_net": -16.6,
-      "games_played": 28,
-      "rank_change": -1
+      "games_played": 28
     },
     {
       "id": "p017",
@@ -305,8 +277,7 @@
       "tables_played": 4,
       "best_table": 115,
       "total_net": -136,
-      "avg_net": -34.0,
-      "rank_change": -4
+      "avg_net": -34.0
     },
     {
       "id": "p056",
@@ -315,8 +286,7 @@
       "tables_played": 8,
       "best_table": 53,
       "total_net": -165,
-      "avg_net": -20.6,
-      "rank_change": -4
+      "avg_net": -20.6
     },
     {
       "id": "p036",
@@ -325,8 +295,7 @@
       "tables_played": 12,
       "best_table": 143,
       "total_net": -188,
-      "avg_net": -15.7,
-      "rank_change": -10
+      "avg_net": -15.7
     },
     {
       "id": "p033",
@@ -335,8 +304,7 @@
       "tables_played": 9,
       "best_table": 220,
       "total_net": -240,
-      "avg_net": -26.7,
-      "rank_change": -4
+      "avg_net": -26.7
     },
     {
       "id": "p008",
@@ -345,8 +313,7 @@
       "tables_played": 9,
       "best_table": 132,
       "total_net": -507,
-      "avg_net": -56.3,
-      "rank_change": -4
+      "avg_net": -56.3
     }
   ],
   "unranked": [],
@@ -359,5 +326,6 @@
       "unit": "points",
       "detail": "2026-10-16"
     }
-  ]
+  ],
+  "final": true
 }

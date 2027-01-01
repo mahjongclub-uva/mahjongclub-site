@@ -111,6 +111,8 @@ export const semesterSchema = z
     sessions: z.number().int().nonnegative(),
     last_session: z.iso.date().nullable(),
     min_tables_to_rank: z.number().int().positive(),
+    /** The season is over; absent while it is still being played. */
+    final: z.literal(true).optional(),
     standings: z.array(standingsEntry),
     unranked: z.array(unrankedEntry),
     awards: z.array(award),
